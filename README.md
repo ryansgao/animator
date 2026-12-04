@@ -1,6 +1,6 @@
 # Animator: handwriting, curves and colour
 
-**Try it: https://ryansgao.github.io/animator/** (works in any modern browser, phone included).
+**Try it: https://ryansgao.github.io/animator/** (works in any modern browser, phone included). [Demo video (100 s)](https://ryansgao.github.io/animator/demo.mp4)
 
 Animator is a CS 61A (Fall 2026) project: every drawing is a short program in Gleam. Its `draw` function returns a
 list of `Path`s, and the app animates them stroke by stroke, like a pen. The interpreter that runs the code is part
