@@ -233,3 +233,120 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   font-size: 12.5px;
   white-space: pre-wrap;
 }
+
+/* ── Welcome card ("About") ──────────────────────────────────────────────── */
+
+.about-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 5, 12, 0.72);
+  backdrop-filter: blur(2px);
+}
+.about-card {
+  width: min(620px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 26px 30px 22px;
+  background: #15152b;
+  border: 1px solid #4a4a8a;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  color: #d4c5a0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.about-card h1 {
+  color: #ffb454;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 1.25;
+  margin: 2px 0 10px;
+}
+.about-card h2 {
+  color: #e8d8b0;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  margin: 18px 0 6px;
+}
+.about-card code {
+  color: #89ddff;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.about-card b { color: #e8d8b0; }
+.about-kicker {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.about-muted { color: #9a9ab0; font-size: 14px; }
+.about-list { margin: 6px 0 0 22px; }
+.about-list li { margin: 5px 0; padding-left: 2px; }
+.about-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+.about-start {
+  background: #ffb454;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.about-start:hover { background: #ffc677; }
+.about-link { color: #59c2ff; font-size: 14px; }
+.about-foot { margin-top: 14px; font-size: 13px; }
+.about-btn { color: #ffb454; border-color: #8a6a3a; }
+
+/* The extension's built-ins, set apart in the reference panel. */
+.reference-group-new {
+  margin: 8px -6px 0;
+  padding: 4px 6px 6px;
+  border-left: 2px solid #ffb454;
+  background: rgba(255, 180, 84, 0.05);
+}
+.reference-group-new .reference-group-title { color: #ffb454; }
+
+/* ── Narrow screens (phones): the drawing on top, the code below ────────── */
+
+@media (max-width: 760px) {
+  .app { flex-direction: column; height: 100dvh; }
+  .anim-col { order: -1; flex: 0 0 58%; min-height: 0; }
+  .code-col {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 0;
+    min-height: 0;
+    border-right: none;
+    border-top: 1px solid #3a3a5e;
+  }
+  .toolbar, .controls { padding: 6px 10px; gap: 6px 8px; }
+  .drawing-select { min-width: 0; max-width: 104px; }
+  .slider { min-width: 0; flex-basis: 100%; }
+  .status { display: none; }
+  .about-card { padding: 20px 18px 16px; font-size: 14.5px; }
+  .about-card h1 { font-size: 22px; }
+}
+
+/* Phones: finger-sized buttons, and a 16px editor so iOS doesn't zoom in. */
+@media (max-width: 760px) {
+  .icon-btn, .drawing-select { min-height: 38px; padding: 6px 10px; }
+  .code-editor .cm-editor { font-size: 16px; }
+  .slider input { height: 28px; }
+}
